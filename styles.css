@@ -12,3 +12,14 @@
 @media(max-width:680px){.container{width:min(100% - 36px,var(--max))}.nav{height:68px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px;background:#091a2a;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:16px}.nav-links.open{display:flex}.nav-cta{text-align:center}.hero{min-height:auto;padding:75px 0 65px}.hero-grid{grid-template-columns:1fr}.hero-art{height:350px;transform:scale(.82);margin:-12px -35px -10px}.hero-bottom{bottom:15px}.intro-grid,.process-grid{grid-template-columns:1fr;gap:25px}.section-heading{display:block}.section-aside{margin-top:20px}.service-grid{grid-template-columns:1fr 1fr}.service-card{padding:18px 15px;min-height:290px}.project-card,.project-card:nth-child(even){grid-template-columns:1fr;gap:17px}.project-card:nth-child(even) .project-visual{order:0}.project-visual{height:235px}.project-info h3{font-size:24px}.process-grid{gap:35px}.contact-panel{padding:65px 18px}.footer-top{flex-wrap:wrap}.footer-top>p{order:3;width:100%}.footer-bottom{align-items:flex-start;flex-direction:column;gap:7px}}
 @media(max-width:420px){.service-grid{grid-template-columns:1fr}.service-card{min-height:235px}.service-card p{min-height:auto}.hero-art{margin-inline:-55px;transform:scale(.75)}h1{font-size:46px}.section-pad{padding:72px 0}.project-visual{height:205px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Pricing section */
+.pricing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:42px}
+.price-card{padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;flex-direction:column;align-items:flex-start;min-height:285px}
+.price-card h3{font-family:"Space Grotesk",sans-serif;font-size:21px;margin:12px 0 4px}
+.price-amount{font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:700;color:var(--cyan);margin:8px 0}
+.price-card>p:not(.project-type):not(.price-amount){color:var(--muted);font-size:14px;line-height:1.65}
+.price-card .text-link{margin-top:auto;padding-top:18px}
+@media(max-width:900px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pricing-grid{grid-template-columns:1fr}.price-card{min-height:0}}
