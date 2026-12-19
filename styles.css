@@ -254,3 +254,125 @@
   .plasma-thumb i,.master-thumb b,.inter-thumb i,.showcase-hint .pulse{animation:none!important}
   .project-card:hover .project-visual,.price-card:hover .price-preview{transform:none}
 }
+
+
+/* Project-led hero: remove character and give the portfolio cards the spotlight */
+.project-showcase{height:500px;isolation:isolate;overflow:visible}
+.project-showcase .showcase-glow{width:420px;height:420px;opacity:.8}
+.project-showcase .showcase-orbit{opacity:.55}
+.project-showcase .showcase-card{
+  width:clamp(165px,18vw,205px);min-height:190px;padding:14px;
+  border-radius:16px;background:linear-gradient(155deg,rgba(20,54,77,.98),rgba(5,19,33,.98));
+  border-color:rgba(111,220,245,.34);
+  box-shadow:0 24px 55px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.08);
+  animation:project-card-float 6s ease-in-out infinite,card-rise-in .8s cubic-bezier(.2,.8,.25,1.15) both;
+}
+.project-showcase .showcase-plasma{left:0;top:10%;animation-delay:-1s,.18s}
+.project-showcase .showcase-master{right:0;top:10%;animation-delay:-3s,.38s}
+.project-showcase .showcase-inter{left:50%;bottom:4%;transform:translateX(-50%);animation-delay:-5s,.58s}
+.project-showcase .showcase-thumb{height:88px;border-radius:10px}
+.project-showcase .showcase-card strong{font-size:14px}
+.project-showcase .showcase-card small{font-size:9px}
+.project-showcase .showcase-tag{font-size:7px}
+.project-showcase .showcase-hint{right:50%;bottom:-1%;transform:translateX(50%);white-space:nowrap}
+.plasma-thumb{background:radial-gradient(ellipse at 50% 110%,#ec9c62 0,transparent 44%),linear-gradient(135deg,#102943,#172a51 52%,#071626)}
+.plasma-thumb:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.13) 48%,transparent 70%);transform:skewX(-18deg)}
+.plasma-thumb i{width:34px;height:64px;border:1px solid rgba(255,255,255,.3);border-radius:5px;background:linear-gradient(145deg,#f0b16f,#7d3e50 48%,#172b4a);box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.plasma-thumb i:nth-child(2){height:73px;background:linear-gradient(145deg,#9ce7e7,#285a80 52%,#111d3a)}
+.plasma-thumb i:nth-child(3){background:linear-gradient(145deg,#e7c16c,#8d554c 48%,#1a2945)}
+.master-thumb{background:linear-gradient(135deg,#f3f8fc,#d8edf2);padding:12px 14px;gap:7px}
+.master-thumb b{font-size:21px}
+.master-thumb i{height:6px;background:linear-gradient(90deg,#48b8d2,#a8dce4);border-radius:8px}
+.master-thumb:after{content:"DAILY STUDY  ·  PROGRESS";position:absolute;right:9px;bottom:8px;font-size:5px;letter-spacing:1px;color:#557b8c}
+.inter-thumb{background:radial-gradient(circle at 50% 48%,#1e6a91,#09172d 68%);overflow:hidden}
+.inter-thumb:before{content:"";position:absolute;width:100px;height:42px;border:1px solid rgba(113,216,246,.45);border-radius:50%;left:12px;top:24px;transform:rotate(-24deg);box-shadow:0 0 20px rgba(74,193,235,.2)}
+.inter-thumb i{width:52px;height:52px;right:42px;top:15px;background:radial-gradient(circle at 30% 25%,#d5f5ff,#4b9fc4 42%,#17365c 75%);box-shadow:0 0 28px rgba(93,203,235,.65),inset -8px -8px 15px rgba(0,0,0,.35)}
+/* Portfolio previews: richer, product-like interface compositions */
+.project-visual{position:relative;overflow:hidden;isolation:isolate}
+.plasma-visual{background:radial-gradient(ellipse at 80% 20%,rgba(45,113,157,.55),transparent 35%),linear-gradient(135deg,#071321,#101d36 55%,#251d36)}
+.plasma-visual:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.055) 50%,transparent 70%)}
+.plasma-visual .visual-nav{position:relative;z-index:1;border-bottom:1px solid rgba(255,255,255,.12);padding:15px 20px;color:#eaf8ff;font-size:9px;letter-spacing:1.5px}
+.plasma-visual .visual-nav span:first-child{color:#72e0f3;font:700 15px "Space Grotesk";letter-spacing:2px}
+.plasma-visual .poster-row{position:relative;z-index:1;gap:13px;padding:20px 22px}
+.plasma-visual .poster{height:clamp(115px,15vw,175px);min-width:0;flex:1;border-radius:9px;overflow:hidden;position:relative;box-shadow:0 15px 28px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);transition:transform .35s}
+.plasma-visual .poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,10,20,.92),transparent 72%)}
+.plasma-visual .poster b,.plasma-visual .poster span{position:relative;z-index:1}
+.plasma-visual .poster b{font-size:9px;color:rgba(255,255,255,.75)}
+.plasma-visual .poster span{display:block;margin-top:45px;font:700 clamp(12px,1.7vw,18px)/1.05 "Space Grotesk";letter-spacing:.5px;color:#fff}
+.plasma-visual .poster-one{background:radial-gradient(circle at 55% 25%,#e7a26d,transparent 30%),linear-gradient(145deg,#7d4552,#172d4a 65%)}
+.plasma-visual .poster-two{background:radial-gradient(circle at 50% 25%,#b3ecf0,transparent 27%),linear-gradient(145deg,#2a8298,#152345 70%)}
+.plasma-visual .poster-three{background:radial-gradient(circle at 65% 25%,#f1d08a,transparent 28%),linear-gradient(145deg,#76523f,#1b213c 70%)}
+.visual-caption{position:absolute;z-index:1;right:20px;bottom:12px;color:#8caebe;font-size:7px;letter-spacing:1.5px}
+.mind-visual{background:radial-gradient(circle at 90% 0%,rgba(79,190,205,.2),transparent 36%),linear-gradient(135deg,#0d2435,#102e40)}
+.mind-window{position:absolute;inset:22px 8%;display:flex;overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:#f4f8fa;box-shadow:0 20px 45px rgba(0,0,0,.3)}
+.mind-sidebar{width:54px;flex-shrink:0;background:#102d42;gap:17px}
+.mind-sidebar b{font-size:19px;color:#70d9e9}
+.mind-sidebar i{width:17px;height:17px;border-radius:6px;background:rgba(177,226,235,.18);border:1px solid rgba(177,226,235,.25)}
+.mind-main{padding:clamp(15px,3vw,27px);color:#18384a}
+.mind-overline{font-size:7px;letter-spacing:1.5px;color:#4d91a4}
+.mind-main strong{font:700 clamp(17px,2.5vw,27px)/1.12 "Space Grotesk";display:block;margin:10px 0 18px}
+.mind-stats{display:flex;gap:8px}
+.mind-stats i{height:38px;flex:1;border-radius:7px;background:linear-gradient(135deg,#d9f1f2,#c7e4ed);border:1px solid #c4e1e8}
+.mind-tiles{display:flex;gap:7px;margin-top:12px}
+.mind-tiles b{font-size:7px;color:#35738a;background:#e4f1f4;padding:8px;border-radius:5px}
+.inter-visual{background:radial-gradient(ellipse at 65% 45%,#194b70,#081426 65%);overflow:hidden}
+.inter-visual:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d6f7ff 1px,transparent 1.5px);background-size:37px 31px;opacity:.35}
+.inter-visual .planet-large{width:clamp(120px,19vw,190px);height:clamp(120px,19vw,190px);right:12%;top:14%;background:radial-gradient(circle at 30% 28%,#c9f5ff,#4c9ac0 35%,#173b65 72%,#09182e);box-shadow:inset -20px -15px 35px rgba(0,0,0,.55),0 0 55px rgba(60,168,216,.28)}
+.inter-visual .planet-small{width:34px;height:34px;right:8%;top:17%;background:linear-gradient(135deg,#f2c18d,#985b50 60%,#3a2943)}
+.inter-visual .space-ring{width:clamp(165px,25vw,250px);height:65px;right:7%;top:37%;border:1px solid rgba(139,222,249,.55);transform:rotate(-22deg);box-shadow:0 0 20px rgba(80,186,226,.2)}
+.inter-visual .space-copy{z-index:2;left:7%;top:27%;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.inter-visual .space-copy span{font-size:7px;letter-spacing:2px;color:#9bdcf0}
+.inter-visual .space-copy strong{font-size:clamp(27px,4vw,48px);line-height:.85;letter-spacing:2px}
+.inter-visual .space-copy i{font-size:7px;color:#9dbaca;letter-spacing:1px}
+/* Pricing samples: cleaner, higher-fidelity mini website/app screens */
+.price-preview{height:180px;border-radius:12px;background:#0c2032;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.preview-browser{height:27px;padding:0 11px;gap:5px}
+.preview-browser i{width:6px;height:6px}
+.preview-browser span{font-size:7px;letter-spacing:1.2px}
+.preview-hero{height:153px;padding:17px;background:radial-gradient(circle at 88% 48%,#287a9b,#10283e 65%)}
+.preview-hero b{font-size:22px;line-height:1.02}
+.preview-hero small{font-size:8px}
+.preview-hero em{font-size:7px;padding:6px 9px}
+.business-banner{height:48px;margin:11px 12px 0;background:linear-gradient(110deg,rgba(11,59,63,.2),rgba(11,59,63,.1)),radial-gradient(circle at 75% 20%,#e7c68e,transparent 25%),linear-gradient(120deg,#397b70,#a9c8a9 55%,#e6c99c)}
+.business-lines{padding:8px 13px}
+.business-lines b{font-size:10px}
+.business-lines>i{height:4px}
+.business-lines div span{height:28px;background:linear-gradient(145deg,#d4e6e5,#b7d3d2)}
+.ui-content{padding:14px}
+.ui-content small{font-size:6px;letter-spacing:1.2px}
+.ui-content>b{font-size:15px}
+.ui-blocks i{height:27px;background:linear-gradient(135deg,#ccebf0,#a7d7e1)}
+.ui-chart{height:40px;background:linear-gradient(160deg,transparent 42%,#4baec4 43%,#4baec4 47%,transparent 48%),repeating-linear-gradient(0deg,#dcebed 0 1px,transparent 1px 10px),#eaf3f4}
+.improve-preview{gap:10px;padding:14px}
+.improve-preview>div{padding:11px 8px;box-shadow:0 5px 14px rgba(0,0,0,.12)}
+.improve-preview small{font-size:7px}
+.improve-preview b{font-size:10px}
+.improve-preview i{height:6px}
+@keyframes project-card-float{0%,100%{translate:0 0;rotate:-1.5deg}50%{translate:0 -9px;rotate:1.5deg}}
+@media(max-width:900px){
+ .project-showcase{height:460px}
+ .project-showcase .showcase-card{width:clamp(145px,22vw,180px);min-height:175px}
+ .project-showcase .showcase-thumb{height:75px}
+}
+@media(max-width:680px){
+ .project-showcase{height:410px;margin:0 -8px}
+ .project-showcase .showcase-card{width:clamp(125px,39vw,155px);min-height:155px;padding:10px}
+ .project-showcase .showcase-thumb{height:62px}
+ .project-showcase .showcase-plasma{left:0;top:5%}
+ .project-showcase .showcase-master{right:0;top:5%}
+ .project-showcase .showcase-inter{left:50%;bottom:2%}
+ .project-showcase .showcase-hint{bottom:-2%;font-size:6px}
+ .plasma-visual .poster-row{padding:16px 14px;gap:8px}
+ .plasma-visual .poster{height:115px}
+ .mind-window{inset:18px 4%}
+}
+@media(max-width:420px){
+ .project-showcase{height:390px}
+ .project-showcase .showcase-card{width:124px;min-height:145px;padding:9px}
+ .project-showcase .showcase-thumb{height:56px}
+ .project-showcase .showcase-card strong{font-size:10px}
+ .project-showcase .showcase-hint{font-size:5px;letter-spacing:1px}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-showcase .showcase-card{animation:none!important;opacity:1;scale:1}
+}
