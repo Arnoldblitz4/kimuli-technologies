@@ -162,3 +162,95 @@
   .mascot-showcase .mascot-stage{animation:none!important;opacity:1;translate:0 0}
   .mascot-showcase .showcase-card{animation:none!important;opacity:1;scale:1}
 }
+
+
+/* KIMULI character upgrade + premium motion system */
+.mascot-antenna{transform-origin:110px 39px}
+.mascot-arm-left{transform-origin:55px 139px}
+.mascot-arm-right{transform-origin:165px 139px}
+.mascot-showcase .kimuli-mascot{width:205px;filter:drop-shadow(0 18px 26px rgba(24,174,220,.24)) drop-shadow(0 18px 22px rgba(0,0,0,.4))}
+.mascot-stage:before{
+  content:"";position:absolute;z-index:-1;width:235px;height:235px;top:42%;
+  border-radius:50%;border:1px solid rgba(89,220,245,.2);
+  box-shadow:0 0 0 16px rgba(64,196,230,.035),0 0 65px rgba(39,183,224,.2);
+  animation:mascot-aura 4s ease-in-out infinite;
+}
+.mascot-sparkle{transform-origin:110px 80px;animation:sparkle-turn 8s linear infinite}
+.mascot-showcase .mascot-speech{
+  padding:9px 13px;border-radius:13px 13px 13px 4px;
+  background:linear-gradient(135deg,#e8fbff,#9beaff);color:#073047;
+  border:1px solid #c5f7ff;box-shadow:0 8px 30px rgba(47,197,232,.24);
+  font-size:11px;letter-spacing:.1px;
+}
+.mascot-showcase .showcase-card{
+  cursor:default;backdrop-filter:blur(12px);
+  transition:border-color .35s,box-shadow .35s,filter .35s;
+}
+.mascot-showcase .showcase-card:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 25%,rgba(160,239,255,.12) 48%,transparent 68%);
+  transform:translateX(-130%);animation:card-sheen 7s ease-in-out infinite;
+}
+.mascot-showcase .showcase-plasma:after{animation-delay:1s}
+.mascot-showcase .showcase-master:after{animation-delay:2.5s}
+.mascot-showcase .showcase-inter:after{animation-delay:4s}
+.mascot-showcase .showcase-card:hover{
+  border-color:rgba(123,234,255,.85);
+  box-shadow:0 22px 55px rgba(0,0,0,.4),0 0 28px rgba(58,195,229,.2);
+  filter:brightness(1.13);
+}
+.showcase-thumb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.plasma-thumb i{animation:poster-drift 3.2s ease-in-out infinite}
+.plasma-thumb i:nth-child(2){animation-delay:.35s}
+.plasma-thumb i:nth-child(3){animation-delay:.7s}
+.master-thumb b{animation:logo-glow 2.8s ease-in-out infinite}
+.inter-thumb i{animation:planet-hover 4s ease-in-out infinite}
+.showcase-hint .pulse{animation:hint-pulse 1.8s ease-out infinite}
+.nav-links a:not(.nav-cta){position:relative}
+.nav-links a:not(.nav-cta):after{
+  content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;
+  background:var(--cyan);transition:right .28s ease;
+}
+.nav-links a:not(.nav-cta):hover:after{right:0}
+.button{position:relative;overflow:hidden}
+.button-primary:after{
+  content:"";position:absolute;inset:-2px;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.32) 48%,transparent 70%);
+  transform:translateX(-120%);transition:transform .65s ease;
+}
+.button-primary:hover:after{transform:translateX(120%)}
+.project-visual{transition:transform .5s cubic-bezier(.2,.75,.25,1),border-color .35s,box-shadow .35s}
+.project-card:hover .project-visual{transform:translateY(-6px) scale(1.012);border-color:rgba(83,211,242,.48);box-shadow:0 24px 48px rgba(0,0,0,.24)}
+.project-card:hover .poster{animation:poster-pop .45s ease both}
+.project-card:hover .planet-large{animation:planet-hover 3s ease-in-out infinite}
+.service-icon{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.service-card:hover .service-icon{transform:translateY(-5px) rotate(-8deg) scale(1.08);box-shadow:0 0 25px rgba(83,211,242,.18)}
+.price-preview{transition:transform .4s ease,box-shadow .4s}
+.price-card:hover .price-preview{transform:translateY(-3px) scale(1.025);box-shadow:0 10px 25px rgba(0,0,0,.2)}
+.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.hero-copy.reveal{transition-delay:.08s}
+.hero-art.reveal{transition-delay:.22s}
+.service-card:nth-child(2).reveal,.price-card:nth-child(2).reveal{transition-delay:.08s}
+.service-card:nth-child(3).reveal,.price-card:nth-child(3).reveal{transition-delay:.16s}
+.service-card:nth-child(4).reveal,.price-card:nth-child(4).reveal{transition-delay:.24s}
+@keyframes mascot-aura{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+@keyframes sparkle-turn{0%,100%{opacity:.55;rotate:0deg}50%{opacity:1;rotate:12deg}}
+@keyframes card-sheen{0%,65%,100%{transform:translateX(-130%)}82%{transform:translateX(130%)}}
+@keyframes poster-drift{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes logo-glow{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 13px rgba(22,140,189,.55)}}
+@keyframes planet-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes hint-pulse{0%{box-shadow:0 0 0 0 rgba(83,211,242,.5)}70%{box-shadow:0 0 0 9px rgba(83,211,242,0)}100%{box-shadow:0 0 0 0 rgba(83,211,242,0)}}
+@keyframes poster-pop{from{translate:0 0}to{translate:0 -5px}}
+@media(max-width:900px){.mascot-showcase .kimuli-mascot{width:185px}}
+@media(max-width:680px){
+  .mascot-showcase .kimuli-mascot{width:158px}
+  .mascot-stage:before{width:185px;height:185px}
+  .mascot-showcase .mascot-speech{font-size:9px;padding:7px 10px}
+  .project-card:hover .project-visual{transform:translateY(-3px)}
+}
+@media(max-width:420px){.mascot-showcase .kimuli-mascot{width:142px}.mascot-stage:before{width:165px;height:165px}}
+@media(prefers-reduced-motion:reduce){
+  .mascot-stage:before,.mascot-sparkle,.mascot-showcase .showcase-card:after,
+  .plasma-thumb i,.master-thumb b,.inter-thumb i,.showcase-hint .pulse{animation:none!important}
+  .project-card:hover .project-visual,.price-card:hover .price-preview{transform:none}
+}
