@@ -23,3 +23,40 @@
 .price-card .text-link{margin-top:auto;padding-top:18px}
 @media(max-width:900px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pricing-grid{grid-template-columns:1fr}.price-card{min-height:0}}
+
+/* Illustrative project and service previews */
+.price-preview{width:100%;height:142px;overflow:hidden;position:relative;border:1px solid rgba(130,190,215,.18);border-radius:9px;margin-bottom:22px;background:#10283b}
+.preview-browser{height:23px;background:#dce8ed;display:flex;align-items:center;gap:4px;padding:0 8px;color:#345368;font-size:6px;letter-spacing:1px}
+.preview-browser i{width:5px;height:5px;border-radius:50%;background:#86a5b5}
+.preview-browser span{margin-left:auto;font-weight:700}
+.preview-hero{height:119px;padding:13px 14px;background:radial-gradient(circle at 85% 50%,#276d8d,#10283e 65%);display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.preview-hero b{font:700 18px/1.05 "Space Grotesk";color:#f0fbff}
+.preview-hero small{font-size:7px;color:#a9c8d7}
+.preview-hero em{font-style:normal;font-size:6px;font-weight:700;color:#062033;background:#65d7ed;padding:4px 7px;border-radius:3px;margin-top:2px}
+.business-preview{background:#f0f4f5}
+.business-banner{height:38px;margin:9px 10px 0;border-radius:4px;background:linear-gradient(100deg,#185c65,#83b4a4)}
+.business-lines{padding:6px 12px;color:#183544}
+.business-lines b{font:700 9px "Space Grotesk"}
+.business-lines>i{display:block;height:3px;width:78%;background:#c5d3d7;border-radius:3px;margin-top:5px}
+.business-lines>i+ i{width:55%}
+.business-lines div{display:flex;gap:5px;margin-top:7px}
+.business-lines div span{height:23px;flex:1;border-radius:3px;background:#d5e3e4}
+.ui-preview{display:flex;background:#eaf2f5}
+.ui-side{width:31px;background:#112b40;display:flex;align-items:center;flex-direction:column;gap:13px;padding-top:10px;color:#5fd5ec;font:700 10px "Space Grotesk"}
+.ui-side i{width:9px;height:9px;border:1px solid #80a3b4;border-radius:3px}
+.ui-content{padding:11px 12px;flex:1;color:#173348}
+.ui-content small{display:block;font-size:5px;letter-spacing:1px;color:#658b9d}
+.ui-content>b{font:700 13px "Space Grotesk"}
+.ui-blocks{display:flex;gap:5px;margin-top:8px}
+.ui-blocks i{height:22px;flex:1;border-radius:3px;background:#c7e4ea}
+.ui-chart{height:31px;margin-top:7px;border-radius:4px;background:linear-gradient(160deg,transparent 42%,#4baec4 43%,#4baec4 47%,transparent 48%),#dcebed}
+.improve-preview{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:#10283b}
+.improve-preview>div{flex:1;height:100%;padding:10px 7px;background:#e5edf0;border-radius:5px;display:flex;flex-direction:column;gap:7px;color:#244458}
+.improve-preview small{font-size:6px;letter-spacing:1px;color:#588397}
+.improve-preview b{font:700 9px "Space Grotesk"}
+.improve-preview i{height:5px;border-radius:4px;background:#b8cbd2}
+.improve-preview>div:last-child{background:#dff4f5;border:1px solid #55c8df}
+.improve-preview>span{color:#5fd7ef;font-size:18px}
+.price-card{overflow:hidden}
+.price-card .project-type{margin-bottom:0}
+@media(max-width:560px){.price-preview{height:155px}}
