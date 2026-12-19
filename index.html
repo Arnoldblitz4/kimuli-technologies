@@ -80,20 +80,31 @@
             <span class="mascot-nameplate">MEET YOUR DIGITAL GUIDE</span>
             <div class="kimuli-mascot" role="img" aria-label="Friendly animated cyan robot mascot presenting Kimuli Technologies projects">
               <span class="mascot-speech">Take a look!</span>
-              <svg viewBox="0 0 180 210" aria-hidden="true" focusable="false">
-                <ellipse cx="90" cy="195" rx="49" ry="8" fill="#020b14" opacity=".45"/>
-                <path class="mascot-antenna" d="M90 32V18" fill="none" stroke="#70e2f7" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="90" cy="12" r="8" fill="#70e2f7"/>
-                <g class="mascot-arm mascot-arm-left"><path d="M49 111 24 133" fill="none" stroke="#57cde9" stroke-width="13" stroke-linecap="round"/><circle cx="20" cy="137" r="9" fill="#a3f3ff"/></g>
-                <g class="mascot-arm mascot-arm-right"><path d="M131 111 154 91" fill="none" stroke="#57cde9" stroke-width="13" stroke-linecap="round"/><circle cx="160" cy="86" r="9" fill="#a3f3ff"/></g>
-                <rect x="46" y="39" width="88" height="78" rx="25" fill="#173d56" stroke="#70e2f7" stroke-width="4"/>
-                <rect x="55" y="49" width="70" height="57" rx="17" fill="#092238"/>
-                <g class="mascot-eyes"><ellipse cx="73" cy="75" rx="7" ry="9" fill="#8af0ff"/><ellipse cx="107" cy="75" rx="7" ry="9" fill="#8af0ff"/></g>
-                <path d="M77 92q13 11 26 0" fill="none" stroke="#8af0ff" stroke-width="3.5" stroke-linecap="round"/>
-                <rect x="62" y="119" width="56" height="48" rx="15" fill="#168cbd" stroke="#70e2f7" stroke-width="3"/>
-                <path d="M90 129l11 11-11 11-11-11z" fill="#dffbff"/>
-                <path d="M72 164 65 184M108 164l7 20" fill="none" stroke="#70e2f7" stroke-width="10" stroke-linecap="round"/>
-                <path d="M60 184h-9M120 184h9" stroke="#a3f3ff" stroke-width="8" stroke-linecap="round"/>
+              <svg viewBox="0 0 220 245" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="botShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a4f5ff"/><stop offset=".42" stop-color="#39bfe2"/><stop offset="1" stop-color="#12628e"/></linearGradient>
+                  <linearGradient id="botBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35c6e8"/><stop offset="1" stop-color="#12618e"/></linearGradient>
+                  <radialGradient id="botFace"><stop stop-color="#123d58"/><stop offset="1" stop-color="#061a2b"/></radialGradient>
+                  <filter id="botGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <ellipse cx="110" cy="226" rx="53" ry="9" fill="#020b14" opacity=".5"/>
+                <path class="mascot-antenna" d="M110 39V22" fill="none" stroke="#8af0ff" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="110" cy="15" r="10" fill="#8af0ff" filter="url(#botGlow)"/>
+                <path d="M49 88Q25 77 27 99L30 126Q32 140 48 132M171 88Q195 77 193 99L190 126Q188 140 172 132" fill="url(#botShell)" stroke="#8af0ff" stroke-width="4"/>
+                <g class="mascot-arm mascot-arm-left"><path d="M55 139 29 160" fill="none" stroke="#28a9d2" stroke-width="17" stroke-linecap="round"/><path d="M29 160l-9 1" stroke="#aaf6ff" stroke-width="8" stroke-linecap="round"/><circle cx="19" cy="160" r="10" fill="#8af0ff"/></g>
+                <g class="mascot-arm mascot-arm-right"><path d="M165 139 191 119" fill="none" stroke="#28a9d2" stroke-width="17" stroke-linecap="round"/><path d="M191 119l8-7" stroke="#aaf6ff" stroke-width="8" stroke-linecap="round"/><circle cx="201" cy="110" r="10" fill="#8af0ff"/></g>
+                <rect x="48" y="42" width="124" height="112" rx="34" fill="url(#botShell)" stroke="#b5f8ff" stroke-width="4"/>
+                <rect x="59" y="54" width="102" height="88" rx="27" fill="url(#botFace)" stroke="#5bd9f2" stroke-width="2"/>
+                <path d="M73 68Q110 55 147 68" fill="none" stroke="#2d6b88" stroke-width="3" stroke-linecap="round"/>
+                <g class="mascot-eyes"><ellipse cx="88" cy="91" rx="10" ry="13" fill="#9af5ff"/><ellipse cx="132" cy="91" rx="10" ry="13" fill="#9af5ff"/><circle cx="91" cy="88" r="3" fill="#fff"/><circle cx="135" cy="88" r="3" fill="#fff"/></g>
+                <ellipse cx="72" cy="111" rx="8" ry="4" fill="#45c9e8" opacity=".55"/><ellipse cx="148" cy="111" rx="8" ry="4" fill="#45c9e8" opacity=".55"/>
+                <path d="M94 119Q110 132 126 119" fill="none" stroke="#9af5ff" stroke-width="4" stroke-linecap="round"/>
+                <rect x="68" y="157" width="84" height="55" rx="19" fill="url(#botBody)" stroke="#8cecff" stroke-width="3"/>
+                <path d="M110 169l13 13-13 13-13-13z" fill="#e5fdff" filter="url(#botGlow)"/>
+                <circle cx="110" cy="182" r="4" fill="#168cbd"/>
+                <path d="M83 207 77 224M137 207l6 17" fill="none" stroke="#5edaf2" stroke-width="13" stroke-linecap="round"/>
+                <path d="M69 225h14M137 225h14" stroke="#b0f6ff" stroke-width="10" stroke-linecap="round"/>
+                <path class="mascot-sparkle" d="M30 49l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM188 48l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#8af0ff"/>
               </svg>
             </div>
             <span class="mascot-caption">Your idea. Our creativity.</span>
