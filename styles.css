@@ -66,3 +66,25 @@
 :focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:4px}
 ::selection{background:rgba(83,211,242,.28);color:#fff}
 @media(max-width:680px){html{scroll-padding-top:76px}.nav-links{box-shadow:0 18px 28px rgba(0,0,0,.2)}}
+
+
+/* Kimuli Technologies mascot and motion polish */
+.kimuli-mascot{position:absolute;z-index:5;right:2%;bottom:2%;width:124px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35));animation:mascot-float 3.8s ease-in-out infinite}
+.kimuli-mascot svg{display:block;width:100%;height:auto;overflow:visible}
+.mascot-speech{position:absolute;right:82%;top:15%;white-space:nowrap;padding:7px 10px;border:1px solid rgba(112,226,247,.35);border-radius:9px;background:#102a3d;color:#dffaff;font-size:9px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.mascot-antenna{transform-origin:75px 25px;animation:antenna-wave 2.8s ease-in-out infinite}
+.card-front{animation:card-hover 6s ease-in-out infinite}
+.card-back{animation:card-hover-back 7s ease-in-out infinite}
+.orbit-a{animation:orbit-turn 28s linear infinite}
+.orbit-b{animation:orbit-turn 36s linear infinite reverse}
+.button,.nav-links a,.service-card,.price-card,.project-visual,.text-link{transition:transform .25s ease,border-color .25s ease,color .25s ease,background-color .25s ease,box-shadow .25s ease}
+.button:active{transform:translateY(0) scale(.98)}
+.price-card:hover{transform:translateY(-5px);border-color:rgba(83,211,242,.4);box-shadow:0 16px 36px rgba(0,0,0,.16)}
+@keyframes mascot-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes antenna-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(13deg)}}
+@keyframes card-hover{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes card-hover-back{0%,100%{translate:0 0}50%{translate:0 7px}}
+@keyframes orbit-turn{from{rotate:0deg}to{rotate:360deg}}
+@media(max-width:680px){.kimuli-mascot{right:3%;bottom:-2%;width:98px}.mascot-speech{right:70%;top:12%;font-size:8px}.chip-bottom{right:2%;bottom:9%}}
+@media(max-width:420px){.kimuli-mascot{width:84px;right:0;bottom:-3%}.mascot-speech{right:66%}}
+@media(prefers-reduced-motion:reduce){.kimuli-mascot,.mascot-antenna,.card-front,.card-back,.orbit-a,.orbit-b{animation:none!important}}
