@@ -60,3 +60,9 @@
 .price-card{overflow:hidden}
 .price-card .project-type{margin-bottom:0}
 @media(max-width:560px){.price-preview{height:155px}}
+
+
+/* Accessibility finishing touches */
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:4px}
+::selection{background:rgba(83,211,242,.28);color:#fff}
+@media(max-width:680px){html{scroll-padding-top:76px}.nav-links{box-shadow:0 18px 28px rgba(0,0,0,.2)}}
