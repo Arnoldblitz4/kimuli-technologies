@@ -134,3 +134,31 @@
 @media(max-width:680px){.mascot-showcase{height:420px;margin:0 -12px}.mascot-stage{top:48%;width:180px}.mascot-showcase .kimuli-mascot{width:150px}.showcase-card{width:116px;min-height:125px;padding:9px}.showcase-thumb{height:49px}.showcase-card strong{font-size:10px}.showcase-card small{font-size:7px}.showcase-plasma{left:0;top:6%}.showcase-master{right:0;top:6%}.showcase-inter{left:5%;bottom:1%}.showcase-hint{right:2%;bottom:2%;font-size:6px}.mascot-showcase .mascot-speech{right:-46px;top:20px;font-size:8px}}
 @media(max-width:420px){.mascot-showcase{height:390px;margin:0 -17px}.mascot-stage{top:49%}.mascot-showcase .kimuli-mascot{width:132px}.showcase-card{width:104px;min-height:116px;padding:8px}.showcase-tag{font-size:5px}.showcase-card strong{font-size:9px}.showcase-master{right:0}.showcase-inter{bottom:0}}
 @media(prefers-reduced-motion:reduce){.mascot-showcase .kimuli-mascot,.mascot-arm-left,.mascot-arm-right,.mascot-eyes,.showcase-card,.mascot-speech{animation:none!important}}
+
+
+/* Friendly mascot entrance — rises into the hero like a playful character reveal */
+.mascot-showcase .mascot-stage{
+  animation:mascot-rise-in 1.15s cubic-bezier(.18,.82,.24,1.18) both;
+}
+.mascot-showcase .showcase-card{
+  opacity:0;
+  scale:.82;
+  animation:card-present 5.6s ease-in-out infinite, card-rise-in .8s cubic-bezier(.2,.8,.25,1.15) both;
+}
+.mascot-showcase .showcase-plasma{animation-delay:-.8s, .22s}
+.mascot-showcase .showcase-master{animation-delay:-2.4s, .42s}
+.mascot-showcase .showcase-inter{animation-delay:-4s, .62s}
+@keyframes mascot-rise-in{
+  0%{opacity:0;translate:0 175px}
+  72%{opacity:1;translate:0 -13px}
+  88%{translate:0 5px}
+  100%{opacity:1;translate:0 0}
+}
+@keyframes card-rise-in{
+  0%{opacity:0;scale:.82}
+  100%{opacity:1;scale:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .mascot-showcase .mascot-stage{animation:none!important;opacity:1;translate:0 0}
+  .mascot-showcase .showcase-card{animation:none!important;opacity:1;scale:1}
+}
