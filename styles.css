@@ -376,3 +376,35 @@
 @media(prefers-reduced-motion:reduce){
  .project-showcase .showcase-card{animation:none!important;opacity:1;scale:1}
 }
+
+
+/* Final hero showcase visibility + unmistakable project-card motion */
+.project-showcase{opacity:1!important;transform:none!important;visibility:visible!important}
+.project-showcase .showcase-card{
+  opacity:1!important;visibility:visible;
+  animation:showcase-card-enter .95s cubic-bezier(.18,.8,.25,1.15) both,
+            showcase-card-float 5.2s ease-in-out 1s infinite!important;
+  will-change:transform;
+}
+.project-showcase .showcase-plasma{animation-delay:.12s,1.12s!important}
+.project-showcase .showcase-master{animation-delay:.3s,1.3s!important}
+.project-showcase .showcase-inter{animation-delay:.48s,1.48s!important}
+.project-showcase .showcase-thumb{position:relative;overflow:hidden}
+.project-showcase .showcase-thumb:after{
+  content:"";position:absolute;inset:-20%;
+  background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.22) 50%,transparent 62%);
+  transform:translateX(-130%);animation:showcase-shine 5s ease-in-out infinite;
+  pointer-events:none;
+}
+.project-showcase .showcase-master .showcase-thumb:after{animation-delay:1.2s}
+.project-showcase .showcase-inter .showcase-thumb:after{animation-delay:2.4s}
+.project-showcase .showcase-card:hover{transform:translateY(-10px) scale(1.035);border-color:#83eaff;box-shadow:0 28px 60px rgba(0,0,0,.42),0 0 30px rgba(83,211,242,.22)}
+.showcase-hint .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#62dff4;box-shadow:0 0 0 0 rgba(98,223,244,.65);animation:showcase-pulse 1.7s ease-out infinite}
+@keyframes showcase-card-enter{0%{opacity:0;transform:translateY(55px) scale(.88)}75%{opacity:1;transform:translateY(-7px) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes showcase-card-float{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -11px;rotate:1deg}}
+@keyframes showcase-shine{0%,58%,100%{transform:translateX(-130%)}78%{transform:translateX(130%)}}
+@keyframes showcase-pulse{70%{box-shadow:0 0 0 10px rgba(98,223,244,0)}100%{box-shadow:0 0 0 0 rgba(98,223,244,0)}}
+@media(prefers-reduced-motion:reduce){
+ .project-showcase .showcase-card,.project-showcase .showcase-thumb:after,.showcase-hint .pulse{animation:none!important}
+ .project-showcase .showcase-card{opacity:1!important;transform:none!important}
+}
