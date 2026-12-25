@@ -1,2 +1,5 @@
 [functions.submit-order]
 verify_jwt = false
+
+[functions.track-order]
+verify_jwt = false
