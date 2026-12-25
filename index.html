@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=20261219b">
-  <link rel="stylesheet" href="./orders.css?v=20261225a">
+  <link rel="stylesheet" href="./orders.css?v=20261225b">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -37,6 +37,7 @@
         <a href="#work">Our work</a>
         <a href="#pricing">Pricing</a>
         <a href="#process">Process</a>
+        <a href="#track-order">Track order</a>
         <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
@@ -209,6 +210,24 @@
       </div>
     </section>
 
+
+    <section class="tracking-section section-pad" id="track-order">
+      <div class="container tracking-layout">
+        <div>
+          <p class="section-kicker">07 — ORDER UPDATES</p>
+          <h2>Track your<br><span class="muted-text">project request.</span></h2>
+          <p class="tracking-copy">Use the order reference and private access code shown after submitting your request. Keep the access code private.</p>
+        </div>
+        <form class="tracking-form" id="order-tracking-form">
+          <label>Order reference<input name="order_number" required maxlength="20" placeholder="KIM-XXXXXXXXXX" autocomplete="off"></label>
+          <label>Private access code<input name="access_code" required minlength="32" maxlength="128" placeholder="Your private access code" autocomplete="off"></label>
+          <button class="button button-primary" type="submit">Check order status <span aria-hidden="true">↗</span></button>
+          <p class="tracking-feedback" id="tracking-feedback" role="status" aria-live="polite"></p>
+          <div class="tracking-result" id="tracking-result" hidden></div>
+        </form>
+      </div>
+    </section>
+
     <section class="contact section-pad" id="contact">
       <div class="container contact-panel reveal">
         <div class="contact-orb"></div>
@@ -226,6 +245,6 @@
     <div class="container footer-bottom"><span>© <span id="year"></span> Kimuli Technologies. Independent development portfolio.</span><span>Based in Uganda · Open to global projects</span></div>
   </footer>
   <script src="./main.js?v=20261219b"></script>
-  <script src="./orders.js?v=20261225a"></script>
+  <script src="./orders.js?v=20261225b"></script>
 </body>
 </html>
