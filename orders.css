@@ -1,0 +1,21 @@
+.order-section{background:linear-gradient(180deg,#091a2b,#071321);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.order-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,7vw,90px);align-items:start}
+.order-intro h2{font:700 clamp(34px,5vw,58px)/1.04 "Space Grotesk",sans-serif;letter-spacing:-2px;margin:18px 0}
+.order-intro>p:not(.section-kicker){color:var(--muted);line-height:1.8;max-width:420px}
+.order-points{padding-left:20px;color:#c7d9e4;line-height:2;margin-top:25px}
+.order-form{padding:clamp(20px,4vw,38px);border:1px solid rgba(123,204,231,.2);border-radius:18px;background:linear-gradient(145deg,rgba(15,39,59,.98),rgba(8,25,41,.98));box-shadow:0 24px 60px rgba(0,0,0,.2)}
+.form-heading{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:24px;color:#8ce7f6;font-size:11px;letter-spacing:1.7px;font-weight:700}
+.form-heading small{font-size:10px;letter-spacing:0;color:var(--muted);font-weight:400}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.form-grid label{display:flex;flex-direction:column;gap:8px;color:#d9e8ef;font-size:12px;font-weight:600}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;border:1px solid rgba(163,198,220,.2);border-radius:9px;background:#071827;color:#eef7fb;padding:13px 14px;font:500 13px "DM Sans",sans-serif;outline:none}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(83,211,242,.1)}
+.form-grid select{color-scheme:dark}.form-grid textarea{resize:vertical;min-height:125px;line-height:1.6}
+.form-full{grid-column:1/-1}
+.form-privacy{font-size:11px;line-height:1.7;color:var(--muted);margin:18px 0}
+.order-submit{border:0;cursor:pointer;font:600 13px "DM Sans",sans-serif}
+.order-submit:disabled{opacity:.65;cursor:wait}
+.order-feedback{min-height:20px;margin:14px 0 0;color:#9fe7c0;font-size:13px;line-height:1.6}
+.order-feedback.error{color:#ffaaa5}
+@media(max-width:800px){.order-layout{grid-template-columns:1fr;gap:30px}.order-intro h2{font-size:42px}}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr}.form-full{grid-column:auto}.form-heading{align-items:flex-start;flex-direction:column}.order-form{padding:19px}}
