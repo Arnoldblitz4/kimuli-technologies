@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=20261219b">
+  <link rel="stylesheet" href="./orders.css?v=20261225a">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -162,6 +163,52 @@
     </section>
 
 
+
+    <section class="order-section section-pad" id="order">
+      <div class="container order-layout">
+        <div class="order-intro reveal">
+          <p class="section-kicker">06 — START A PROJECT</p>
+          <h2>Tell us what<br><span class="muted-text">you want to build.</span></h2>
+          <p>Send a project request and we'll review the details before preparing a quotation. Submitting this form does not commit you to a purchase or payment.</p>
+          <ul class="order-points">
+            <li>Share your goals and requirements.</li>
+            <li>Receive an order reference for follow-up.</li>
+            <li>Agree on scope and price before work begins.</li>
+          </ul>
+        </div>
+        <form class="order-form reveal" id="customer-order-form">
+          <div class="form-heading"><span>PROJECT ENQUIRY</span><small>Required fields are marked *</small></div>
+          <div class="form-grid">
+            <label>Full name *<input name="customer_name" autocomplete="name" maxlength="100" required></label>
+            <label>Email address *<input name="customer_email" type="email" autocomplete="email" maxlength="254" required></label>
+            <label>Phone / WhatsApp *<input name="customer_phone" type="tel" autocomplete="tel" maxlength="40" required></label>
+            <label>Country *<input name="country" autocomplete="country-name" maxlength="80" required></label>
+            <label>City / delivery location<input name="location" autocomplete="address-level2" maxlength="160"></label>
+            <label>Service needed *
+              <select name="service_type" required>
+                <option value="">Choose a service</option>
+                <option>Website development</option>
+                <option>Application development</option>
+                <option>UI/UX design</option>
+                <option>Website improvements</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Preferred delivery
+              <select name="delivery_method">
+                <option value="online">Online / digital delivery</option>
+                <option value="in-person">Discuss in-person delivery</option>
+              </select>
+            </label>
+            <label class="form-full">Describe your project *<textarea name="project_description" rows="5" minlength="15" maxlength="3000" required placeholder="What do you want to build? Include the main features, goals and any useful context."></textarea></label>
+          </div>
+          <p class="form-privacy">Your details will be used to review and respond to this project enquiry. Do not include passwords, payment-card details or other sensitive information.</p>
+          <button class="button button-primary order-submit" type="submit"><span>Submit project request</span><span aria-hidden="true">↗</span></button>
+          <p class="order-feedback" id="order-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <section class="contact section-pad" id="contact">
       <div class="container contact-panel reveal">
         <div class="contact-orb"></div>
@@ -179,5 +226,6 @@
     <div class="container footer-bottom"><span>© <span id="year"></span> Kimuli Technologies. Independent development portfolio.</span><span>Based in Uganda · Open to global projects</span></div>
   </footer>
   <script src="./main.js?v=20261219b"></script>
+  <script src="./orders.js?v=20261225a"></script>
 </body>
 </html>
