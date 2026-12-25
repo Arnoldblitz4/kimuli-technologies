@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#071321">
+<title>KIMULI Admin — Orders</title><link rel="stylesheet" href="./admin.css?v=20261225a">
+</head>
+<body>
+<header class="admin-header"><a href="./" class="brand"><span class="brand-mark">K</span><span>KIMULI <small>TECHNOLOGIES</small></span></a><span>PRIVATE ADMIN</span></header>
+<main class="admin-shell">
+<section class="login-panel" id="login-panel">
+<p class="eyebrow">KIMULI TECHNOLOGIES</p><h1>Admin sign in</h1><p>Sign in with an administrator account authorised for this project.</p>
+<form id="login-form"><label>Email<input type="email" name="email" autocomplete="username" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button type="submit">Sign in</button><p id="login-feedback" role="status"></p></form>
+</section>
+<section id="dashboard" hidden>
+<div class="dash-heading"><div><p class="eyebrow">OPERATIONS</p><h1>Customer orders</h1><p>Review requests, update progress and prepare quotations.</p></div><button id="signout" class="secondary">Sign out</button></div>
+<div class="toolbar"><input id="search-orders" type="search" placeholder="Search order reference, customer or service"><button id="refresh-orders" class="secondary">Refresh</button></div>
+<p id="dashboard-feedback" role="status"></p><div id="orders-list" class="orders-list"></div>
+</section>
+</main>
+<script type="module" src="./admin.js?v=20261225a"></script>
+</body></html>
