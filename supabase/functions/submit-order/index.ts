@@ -95,6 +95,11 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Order service is temporarily unavailable." }, 500);
   }
 
+  const accessBytes = crypto.getRandomValues(new Uint8Array(32));
+  const accessCode = Array.from(accessBytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  const accessHashBuffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(accessCode));
+  const accessHash = Array.from(new Uint8Array(accessHashBuffer), (b) => b.toString(16).padStart(2, "0")).join("");
+
   try {
     const response = await fetch(
       `${supabaseUrl}/rest/v1/customer_orders?select=order_number`,
@@ -115,6 +120,7 @@ Deno.serve(async (req: Request) => {
           delivery_method,
           service_type,
           project_description,
+          tracking_token_hash: accessHash,
         }),
       },
     );
@@ -134,6 +140,7 @@ Deno.serve(async (req: Request) => {
     return json({
       success: true,
       order_number: orderNumber,
+      access_code: accessCode,
       message: "Your project request has been received.",
     }, 201);
   } catch (error) {
