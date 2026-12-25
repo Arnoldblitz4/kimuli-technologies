@@ -76,9 +76,21 @@ Deno.serve(async (req: Request) => {
   }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  // Supabase injects named secret keys as JSON. Use the default secret key
+  // for server-side REST access; retain the legacy fallback during migration.
+  let secretKey = "";
+  const secretKeysJson = Deno.env.get("SUPABASE_SECRET_KEYS");
+  if (secretKeysJson) {
+    try {
+      const secretKeys = JSON.parse(secretKeysJson);
+      secretKey = typeof secretKeys.default === "string" ? secretKeys.default : "";
+    } catch {
+      console.error("Could not parse SUPABASE_SECRET_KEYS.");
+    }
+  }
+  const legacyServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
-  if (!supabaseUrl || !serviceKey) {
+  if (!supabaseUrl || (!secretKey && !legacyServiceKey)) {
     console.error("Missing Supabase server environment variables.");
     return json({ error: "Order service is temporarily unavailable." }, 500);
   }
@@ -90,8 +102,8 @@ Deno.serve(async (req: Request) => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "apikey": serviceKey,
-          "Authorization": `Bearer ${serviceKey}`,
+          "apikey": secretKey || legacyServiceKey!,
+          ...(secretKey ? {} : { "Authorization": `Bearer ${legacyServiceKey}` }),
           "Prefer": "return=representation",
         },
         body: JSON.stringify({
