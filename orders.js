@@ -33,7 +33,12 @@
         throw new Error(result.error || "We couldn't submit your request. Please try again.");
       }
 
-      feedback.textContent = `Request received. Reference: ${result.order_number}. Private access code: ${result.access_code}. Save both securely; the access code cannot be recovered.`;
+      if (typeof result.access_code !== "string" || !/^[a-f0-9]{64}$/i.test(result.access_code)) {
+        feedback.textContent = `Request received. Reference: ${result.order_number}. Your tracking code was not returned by the server. Please contact KIMULI Technologies and quote this reference; do not submit the same request again.`;
+        feedback.classList.add("error");
+      } else {
+        feedback.textContent = `Request received. Reference: ${result.order_number}. Private access code: ${result.access_code}. Save both securely; the access code cannot be recovered.`;
+      }
       form.reset();
     } catch (error) {
       feedback.textContent = error.message || "A connection error occurred. Please try again.";
