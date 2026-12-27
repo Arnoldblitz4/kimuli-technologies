@@ -1,24 +1,63 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#071321">
-<title>Review quotation — KIMULI Technologies</title>
-<link rel="stylesheet" href="./admin.css?v=20261227c">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#071321">
+<title>Quotation decision | KIMULI Technologies</title>
 <style>
-body{min-height:100vh}.quote-review{max-width:620px;margin:9vh auto;padding:30px;border:1px solid rgba(143,205,229,.25);border-radius:18px;background:#0e263a}
-.quote-review h1{line-height:1.15}.quote-review p{color:#c5d8e2;line-height:1.65}.quote-actions{display:grid;gap:12px;margin-top:24px}.quote-actions button{width:100%;min-height:48px}#quote-message{overflow-wrap:anywhere}
-@media(max-width:600px){.quote-review{margin:35px auto;padding:22px}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#071321;color:#edf7fb;font:16px system-ui,Arial,sans-serif;display:flex;flex-direction:column}
+header{height:72px;padding:0 22px;border-bottom:1px solid #244052;display:flex;align-items:center;justify-content:space-between;color:#72dff2;font-size:11px;letter-spacing:2px}
+.brand{color:#fff;text-decoration:none;font-weight:800;letter-spacing:1px}.brand small{display:block;color:#72dff2;font-size:8px}
+main{width:min(620px,calc(100% - 32px));margin:9vh auto}.panel{padding:30px;border:1px solid #29495c;border-radius:18px;background:#0e263a}
+.eyebrow{color:#72dff2;font-size:11px;letter-spacing:2px;font-weight:700}h1{font-size:clamp(30px,7vw,44px);margin:10px 0 16px;line-height:1.1}
+p{line-height:1.65;color:#c5d8e2}#quote-message{overflow-wrap:anywhere}
+.actions{display:grid;gap:12px;margin-top:24px}.actions[hidden]{display:none}
+button{border:0;border-radius:8px;padding:15px;background:#72dff2;color:#062033;font-size:15px;font-weight:800;cursor:pointer}
+button.secondary{background:#17354a;color:#dff7ff;border:1px solid #426175}button:disabled{opacity:.6}
+footer{margin:auto auto 20px;color:#7994a5;font-size:12px;text-align:center;padding:0 16px}
 </style>
 </head>
 <body>
-<header class="admin-header"><a href="./" class="brand"><span class="brand-mark">K</span><span>KIMULI <small>TECHNOLOGIES</small></span></a><span>SECURE QUOTE REVIEW</span></header>
-<main class="admin-shell"><section class="quote-review">
-<p class="eyebrow">KIMULI TECHNOLOGIES</p><h1>Quotation decision</h1>
-<p id="quote-message" role="status" aria-live="polite">Checking your secure quotation link…</p>
-<div id="quote-actions" class="quote-actions" hidden>
+<header><a class="brand" href="./">KIMULI <small>TECHNOLOGIES</small></a><span>SECURE QUOTE REVIEW</span></header>
+<main><section class="panel">
+<div class="eyebrow">KIMULI TECHNOLOGIES</div>
+<h1>Quotation decision</h1>
+<p id="quote-message" role="status" aria-live="polite">Your quotation page is loading. Please wait…</p>
+<div id="quote-actions" class="actions" hidden>
 <button id="accept-quote" type="button">Accept quotation</button>
-<button id="decline-quote" type="button" class="secondary">Decline quotation</button>
-</div></section></main>
-<script type="module" src="./quote.js?v=20261227c"></script>
+<button id="decline-quote" class="secondary" type="button">Decline quotation</button>
+</div>
+</section></main>
+<footer>Questions? Contact KIMULI Technologies through the main website.</footer>
+<script>
+(function(){
+ const message=document.getElementById("quote-message");
+ const actions=document.getElementById("quote-actions");
+ const token=new URLSearchParams(window.location.search).get("token")||"";
+ const endpoint="https://xljubqxcymevqcblkjzj.supabase.co/functions/v1/quote-decision";
+ const publicKey="sb_publishable_Qbd81fG117ynxNc5gwUB0g_MSz7qypy";
+ if(!/^[a-f0-9]{64}$/i.test(token)){
+   message.textContent="This quotation link is missing or invalid. Please open the complete link from your quotation email or contact KIMULI Technologies.";
+   return;
+ }
+ message.textContent="Your secure quotation link is ready. Choose whether to accept or decline.";
+ actions.hidden=false;
+ async function decide(decision){
+   actions.hidden=true;message.textContent="Recording your decision…";
+   try{
+     const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":publicKey,"Authorization":"Bearer "+publicKey},body:JSON.stringify({token:token,decision:decision})});
+     const data=await response.json().catch(()=>({}));
+     if(!response.ok)throw new Error(data.error||"We could not record your decision. Please contact KIMULI Technologies.");
+     message.textContent=data.message||"Your decision has been recorded.";
+   }catch(error){
+     message.textContent=error.message||"A connection error occurred. Please try again.";
+     actions.hidden=false;
+   }
+ }
+ document.getElementById("accept-quote").addEventListener("click",()=>decide("accepted"));
+ document.getElementById("decline-quote").addEventListener("click",()=>decide("declined"));
+})();
+</script>
 </body></html>
