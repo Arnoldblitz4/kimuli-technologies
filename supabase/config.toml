@@ -3,3 +3,9 @@ verify_jwt = false
 
 [functions.track-order]
 verify_jwt = false
+
+[functions.quote-decision]
+verify_jwt = false
+
+[functions.issue-quote]
+verify_jwt = true
