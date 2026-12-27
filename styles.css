@@ -408,3 +408,17 @@
  .project-showcase .showcase-card,.project-showcase .showcase-thumb:after,.showcase-hint .pulse{animation:none!important}
  .project-showcase .showcase-card{opacity:1!important;transform:none!important}
 }
+
+
+/* Definitive Destiny website case-study visual. */
+.dd-project-link{display:block;text-decoration:none}
+.dd-visual{min-height:330px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:38px 42px;gap:13px;position:relative;overflow:hidden;background:linear-gradient(130deg,#f4f2ef,#e5dfda 72%,#d8ceca);color:#292b2e}
+.dd-visual:before,.dd-visual:after{content:"";position:absolute;border:1px solid #b86d7060;border-radius:50%;width:270px;height:270px;right:-75px;top:-110px;box-shadow:0 0 0 30px #b86d700d,0 0 0 60px #b86d7008}
+.dd-visual:after{width:175px;height:175px;right:-28px;top:-62px;border-color:#77777755}
+.dd-visual-mark{width:42px;height:42px;border:1px solid #a65d61;border-radius:50%;display:grid;place-items:center;color:#8f4d52;font:600 1.6rem 'Playfair Display'}
+.dd-visual span,.dd-visual small{font:700 .57rem 'Space Grotesk',sans-serif;letter-spacing:.16em;color:#8f4d52}
+.dd-visual strong{font:600 clamp(2rem,4vw,3.1rem)/1.02 Georgia,serif;letter-spacing:-.04em}
+.dd-visual i{font-style:normal;font:700 .56rem 'Space Grotesk',sans-serif;letter-spacing:.13em;color:#66696d}
+.dd-visual small{margin-top:7px;color:#77716d}
+.dd-project-link:hover .dd-visual{filter:brightness(.98)}
+@media(prefers-color-scheme:dark){.dd-visual{background:linear-gradient(130deg,#242326,#17191d 72%,#30272a);color:#f2f0ed}.dd-visual:before{border-color:#d28b8d66;box-shadow:0 0 0 30px #d28b8d0d,0 0 0 60px #ffffff08}.dd-visual:after{border-color:#ffffff55}.dd-visual-mark{border-color:#d28b8d;color:#e5a0a2}.dd-visual span,.dd-visual small{color:#e5a0a2}.dd-visual i{color:#c3bfba}}
