@@ -1,5 +1,24 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#071321"><title>Review quotation — KIMULI Technologies"><link rel="stylesheet" href="./admin.css?v=20261227b"></head>
-<body><header class="admin-header"><a href="./" class="brand"><span class="brand-mark">K</span><span>KIMULI <small>TECHNOLOGIES</small></span></a><span>SECURE QUOTE REVIEW</span></header>
-<main class="admin-shell"><section class="login-panel"><p class="eyebrow">KIMULI TECHNOLOGIES</p><h1>Quotation decision</h1><p id="quote-message" role="status">Checking your secure quotation link…</p><div id="quote-actions" hidden style="display:grid;gap:12px"><button id="accept-quote" type="button">Accept quotation</button><button id="decline-quote" type="button" class="secondary">Decline quotation</button></div></section></main>
-<script type="module" src="./quote.js?v=20261227b"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#071321">
+<title>Review quotation — KIMULI Technologies</title>
+<link rel="stylesheet" href="./admin.css?v=20261227c">
+<style>
+body{min-height:100vh}.quote-review{max-width:620px;margin:9vh auto;padding:30px;border:1px solid rgba(143,205,229,.25);border-radius:18px;background:#0e263a}
+.quote-review h1{line-height:1.15}.quote-review p{color:#c5d8e2;line-height:1.65}.quote-actions{display:grid;gap:12px;margin-top:24px}.quote-actions button{width:100%;min-height:48px}#quote-message{overflow-wrap:anywhere}
+@media(max-width:600px){.quote-review{margin:35px auto;padding:22px}}
+</style>
+</head>
+<body>
+<header class="admin-header"><a href="./" class="brand"><span class="brand-mark">K</span><span>KIMULI <small>TECHNOLOGIES</small></span></a><span>SECURE QUOTE REVIEW</span></header>
+<main class="admin-shell"><section class="quote-review">
+<p class="eyebrow">KIMULI TECHNOLOGIES</p><h1>Quotation decision</h1>
+<p id="quote-message" role="status" aria-live="polite">Checking your secure quotation link…</p>
+<div id="quote-actions" class="quote-actions" hidden>
+<button id="accept-quote" type="button">Accept quotation</button>
+<button id="decline-quote" type="button" class="secondary">Decline quotation</button>
+</div></section></main>
+<script type="module" src="./quote.js?v=20261227c"></script>
+</body></html>
